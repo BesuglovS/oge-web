@@ -44,6 +44,8 @@
 - **PHP 8.1** — песочница Python для задания 16 (`run_python.php`).
 - **localStorage** — локальный прогресс (`js/progress.js`), синхронизация с
   порталом Академии (`js/progress-client.js`, `js/progress-sync.js`).
+- **История попыток** — каждая проверка ответа уходит в
+  `auth.nayanovaacademy.ru/api/attempts.php` (`js/attempts-client.js`).
 - **Yandex.Metrika** — аналитика и трекинг событий (`js/metrika.js`).
 
 ## 🚀 Запуск
@@ -110,7 +112,8 @@ oge-web/
 ├── run_python.php        # Python-песочница (задание 16)
 ├── assets/               # styles.css, favicon.svg, иконки
 ├── js/                   # metrika.js, actions.js, checklist.js, progress.js,
-│                         # progress-client.js, progress-sync.js, tracking-client.js
+│                         # progress-client.js, progress-sync.js, attempts-client.js,
+│                         # tracking-client.js
 ├── data/oge7.json        # Данные задания 7
 ├── files/                # Задание11-12.zip, files/oge15/ (данные задания 15)
 ├── git/index.php         # Web-UI self-hosted git-репозиториев

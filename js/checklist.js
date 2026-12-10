@@ -165,6 +165,23 @@
       feedback.innerHTML = '❌ Не совсем. ' + (step.hint || 'Попробуйте другой вариант.');
       if (options[i]) options[i].classList.add('wrong');
     }
+
+    // Каждый ответ на шаг — отдельная попытка в auth-web (как посылка в контесте).
+    var isCorrectOption = Number(i) === step.correct;
+    if (typeof NayanovaAttempts !== 'undefined') {
+      NayanovaAttempts.record(state.taskId, {
+        correct: isCorrectOption,
+        score: isCorrectOption ? 1 : 0,
+        maxScore: 1,
+        answer: step.options[i],
+        details: {
+          step: state.index + 1,
+          totalSteps: state.steps.length,
+          stepId: step.id,
+          expected: step.options[step.correct],
+        },
+      });
+    }
   }
 
   function hint() {

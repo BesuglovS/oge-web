@@ -242,8 +242,13 @@ for (const f of htmlFiles) {
   const markup = markupOnly(html);
   const interactive = /id="taskCard"/.test(markup) && !/-t\.html$/.test(f);
   if (interactive) {
-    for (const script of ['js/progress.js', 'js/progress-client.js', 'js/progress-sync.js']) {
+    for (const script of ['js/progress.js', 'js/progress-client.js', 'js/progress-sync.js', 'js/attempts-client.js']) {
       if (!html.includes(script)) errors.push(`${f}: интерактив без ${script}`);
+    }
+    const checklistRecords = html.includes('js/checklist.js') &&
+      readFileSync(join(root, 'js/checklist.js'), 'utf8').includes('NayanovaAttempts.');
+    if (!html.includes('NayanovaAttempts.') && !checklistRecords) {
+      errors.push(`${f}: интерактив не записывает попытки в NayanovaAttempts`);
     }
   }
 }

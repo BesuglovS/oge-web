@@ -12,6 +12,7 @@ export default [
         // Межфайловые глобалы страниц (inline-скрипты и общие модули).
         OGEProgress: 'readonly',
         NayanovaProgress: 'readonly',
+        NayanovaAttempts: 'readonly',
         NayanovaTrack: 'readonly',
         ym: 'readonly',
         trackHint: 'readonly',

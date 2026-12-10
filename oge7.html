@@ -770,6 +770,11 @@
         }
 
         feedback.style.display = "block";
+
+        // Каждая проверка — отдельная попытка в auth-web.
+        if (typeof NayanovaAttempts !== 'undefined') {
+          NayanovaAttempts.recordAnswer('oge7', isCorrect, userUrl, currentTask.correctUrl);
+        }
       }
 
       // Очистка зоны сборки
@@ -811,6 +816,7 @@
     </script>
     <script src="js/progress-client.js"></script>
     <script src="js/progress-sync.js"></script>
+    <script src="js/attempts-client.js"></script>
     <script src="js/tracking-client.js"></script>
     <script>
       if ('serviceWorker' in navigator && location.protocol !== 'file:') {

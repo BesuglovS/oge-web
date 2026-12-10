@@ -6,9 +6,9 @@
 
 ## ⚠️ Критические правила
 
-1. **Service Worker — главная ловушка деплоя.** `sw.js` (`CACHE_NAME='oge-web-v39'`) предкэширует жёсткий
+1. **Service Worker — главная ловушка деплоя.** `sw.js` (`CACHE_NAME='oge-web-v40'`) предкэширует жёсткий
    список `ASSETS` (все `ogeN.html`, `ogeN-t.html`, `oge4-path.html`, `assets/styles.css`, `assets/favicon.svg`, `assets/icon-*.png`, `favicon.ico`, `data/oge7.json`, `data/oge14-exam.json`, `js/*.js`, `manifest.json`, `offline.html`, `404.html`, `/files/oge15/*.json`, `/`).
-   При добавлении/изменении ассета: добавить в `ASSETS` **и поднять `CACHE_NAME`** (`v38` → `v39`), иначе пользователи вечно видят старый кэш.
+   При добавлении/изменении ассета: добавить в `ASSETS` **и поднять `CACHE_NAME`** (`v39` → `v40`), иначе пользователи вечно видят старый кэш.
    Precache атомарный: сбой любого обязательного ассета отменяет install и сохраняет прежний полный кэш.
 2. **`run_python.php` — безопасность критична.** Песочница задания 16: POST-only, лимит 20 КБ кода,
    белый список модулей (`math`, `random`, `datetime`; `random` отдаётся через прокси), блокирующие
@@ -35,6 +35,10 @@
    Чек-листы 13.1/13.2 хранят **черновик шага** отдельно — `localStorage['oge-checklist:<id>']`
    (`{index, done}`), чтобы перезагрузка не сбрасывала прогресс и при этом задание не
    засчитывалось досрочно; после последнего шага черновик удаляется.
+   **История попыток** (`js/attempts-client.js`, канонический источник — `na-web/shared/js/attempts-client.js`)
+   отправляет каждую проверку ответа авторизованного ученика в `auth.nayanovaacademy.ru/api/attempts.php`
+   (контест-подобная модель: статус `accepted/wrong_answer/partial`, баллы, ответ, детали). Скрипт обязателен
+   на всех интерактивных страницах; при правке канонического файла — синк `na-web/shared/sync.ps1`.
 5. **Задание 15 — Кумир-интерпретатор на JS** (~2400 строк в `oge15.html`): лексер, парсер
    (`parseProgram/parseWhile/parseFor/parseIf`), `нц пока`, `нц N раз`, `если`, step/run/pause, поле-канвас,
    сравнение закрашенных клеток с `files/oge15/oge-15-2026-e-NN.json`. КуМир **регистронезависим**
@@ -149,7 +153,7 @@ js/metrika.js          # Yandex.Metrika 107219928 + track* хелперы
 js/actions.js          # делегирование data-act / data-act-change / data-nav (CSP без inline)
 js/code-editor.js      # overlay-редактор кода для задания 16 (подсветка, номера строк, отступы)
 js/checklist.js        # движок тренажёров-чек-листов 13.1/13.2 (шаги, вопросы, прогресс)
-js/progress.js, progress-client.js, progress-sync.js, tracking-client.js
+js/progress.js, progress-client.js, progress-sync.js, attempts-client.js, tracking-client.js
 js/oge15-gen.js        # генератор случайных обстановок задания 15
 js/oge15-ref.js        # АВТОГЕНЕРАЦИЯ: эталонные .kum, встроенные для «оракула» генератора
 files/Задание11-12.zip            # скачиваемый архив для заданий 11/12 (~10.8 МБ, без PDF; имена в UTF-8 с флагом bit 11)

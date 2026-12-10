@@ -1,5 +1,5 @@
 ﻿/* Service Worker — oge-web PWA */
-var CACHE_NAME = 'oge-web-v39';
+var CACHE_NAME = 'oge-web-v40';
 var ASSETS = [
   '/',
   '/oge.html',
@@ -21,6 +21,7 @@ var ASSETS = [
   '/js/checklist.js',
   '/js/progress-client.js',
   '/js/progress-sync.js',
+  '/js/attempts-client.js',
   '/js/tracking-client.js',
   '/manifest.json',
   '/oge1.html', '/oge1-t.html',

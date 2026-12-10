@@ -1913,6 +1913,25 @@
             "</div>";
         }
 
+        // Каждый запуск — отдельная попытка в auth-web (как посылка в контесте),
+        // даже если балл не улучшился: сохраняем passed/failed и балл ОГЭ.
+        if (typeof NayanovaAttempts !== 'undefined') {
+          NayanovaAttempts.record('oge16', {
+            correct: allPassed,
+            score: officialScore,
+            maxScore: 2,
+            status: allPassed ? 'accepted' : (officialScore > 0 ? 'partial' : 'wrong_answer'),
+            details: {
+              passed: passed,
+              failed: failed,
+              total: total,
+              officialScore: officialScore,
+              singleFailure: singleFailure,
+              task_id: runTaskId || (task ? task.id : null),
+            },
+          });
+        }
+
         if (task && task.id === runTaskId && officialScore > (savedScores[task.id] || 0)) {
           savedScores[task.id] = officialScore;
           if (typeof OGEProgress !== 'undefined') { OGEProgress.save('oge16', officialScore, 2); }
@@ -2004,6 +2023,7 @@
     </script>
     <script src="js/progress-client.js"></script>
     <script src="js/progress-sync.js"></script>
+    <script src="js/attempts-client.js"></script>
     <script src="js/tracking-client.js"></script>
     <script>
       if ('serviceWorker' in navigator && location.protocol !== 'file:') {

@@ -2896,6 +2896,32 @@ function checkProgram() {
   } else {
     log('💡 Итог: ' + correct.size + ' / ' + targetPainted.size + ' клеток совпадают', 'info');
   }
+
+  // Каждая проверка — отдельная попытка в auth-web (как посылка в контесте).
+  const accepted =
+    missing.size === 0 &&
+    extra.size === 0 &&
+    !!field.paintedByProgram &&
+    !hadError &&
+    !wasUnfinished;
+  if (typeof NayanovaAttempts !== 'undefined') {
+    NayanovaAttempts.record('oge15', {
+      correct: accepted,
+      score: correct.size,
+      maxScore: targetPainted.size,
+      status: accepted ? 'accepted' : (correct.size > 0 ? 'partial' : 'wrong_answer'),
+      details: {
+        correctCells: correct.size,
+        targetCells: targetPainted.size,
+        missing: missing.size,
+        extra: extra.size,
+        paintedByProgram: !!field.paintedByProgram,
+        programFinished: !wasUnfinished,
+        programError: hadError ? String((snapshot && snapshot.error) || '') : '',
+      },
+    });
+  }
+
   log('═══════════════════════════════', 'info');
 }
 
@@ -2999,6 +3025,7 @@ init();
     </script>
     <script src="js/progress-client.js"></script>
     <script src="js/progress-sync.js"></script>
+    <script src="js/attempts-client.js"></script>
     <script src="js/tracking-client.js"></script>
     <script>
       if ('serviceWorker' in navigator && location.protocol !== 'file:') {

@@ -582,6 +582,11 @@
           result.style.display = "block";
           result.scrollIntoView({ behavior: "smooth", block: "center" });
         }
+
+        // Каждая проверка — отдельная попытка в auth-web.
+        if (typeof NayanovaAttempts !== 'undefined') {
+          NayanovaAttempts.recordAnswer('oge5', isCorrect, userAnswer, correctAnswer);
+        }
       }
 
       // Эмулирует программу пользователя (строка из «1»/«2») для задач типа
@@ -847,6 +852,7 @@
     </script>
     <script src="js/progress-client.js"></script>
     <script src="js/progress-sync.js"></script>
+    <script src="js/attempts-client.js"></script>
     <script src="js/tracking-client.js"></script>
     <script>
       if ('serviceWorker' in navigator && location.protocol !== 'file:') {

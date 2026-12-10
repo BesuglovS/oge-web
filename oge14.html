@@ -1475,6 +1475,8 @@
         const result = document.getElementById('result');
         let all = true;
         let empty = false;
+        let correctChecks = 0;
+        const totalChecks = variant.questions.length + variant.chart.values.length;
 
         variant.questions.forEach(function (q, i) {
           const input = document.getElementById('examAnswer' + i);
@@ -1482,7 +1484,7 @@
           const value = readExamValue(input);
           const ok = isFinite(value) && Math.abs(value - q.answer) < 1e-6;
           markExamInput(input, ok);
-          if (!ok) all = false;
+          if (ok) correctChecks++; else all = false;
         });
 
         variant.chart.values.forEach(function (want, i) {
@@ -1491,13 +1493,29 @@
           const value = readExamValue(input);
           const ok = isFinite(value) && Math.abs(value - want) < 1e-6;
           markExamInput(input, ok);
-          if (!ok) all = false;
+          if (ok) correctChecks++; else all = false;
         });
 
         if (empty) {
           result.className = 'result incorrect';
           result.innerHTML = '⚠️ Заполните все ответы: два вопроса и три значения для диаграммы.';
           return;
+        }
+
+        const accepted = all && correctChecks === totalChecks;
+        if (typeof NayanovaAttempts !== 'undefined') {
+          NayanovaAttempts.record('oge14', {
+            correct: accepted,
+            score: correctChecks,
+            maxScore: totalChecks,
+            status: accepted ? 'accepted' : (correctChecks > 0 ? 'partial' : 'wrong_answer'),
+            details: {
+              mode: 'exam',
+              variant: variant.id || variant.title || '',
+              correctChecks: correctChecks,
+              totalChecks: totalChecks,
+            },
+          });
         }
 
         if (!all) {
@@ -1780,6 +1798,16 @@
           result.className = 'result incorrect';
           result.innerHTML = '❌ Неправильно. Проверьте диапазон и условие формулы.';
         }
+
+        // Каждая проверка — отдельная попытка в auth-web.
+        if (typeof NayanovaAttempts !== 'undefined') {
+          NayanovaAttempts.recordAnswer(
+            'oge14',
+            Math.abs(value - currentTask.answer) < 1e-6,
+            raw,
+            currentTask.answer,
+          );
+        }
       }
 
       function nextTask() {
@@ -1832,6 +1860,7 @@
     </script>
     <script src="js/progress-client.js"></script>
     <script src="js/progress-sync.js"></script>
+    <script src="js/attempts-client.js"></script>
     <script src="js/tracking-client.js"></script>
     <script>
       if ('serviceWorker' in navigator && location.protocol !== 'file:') {

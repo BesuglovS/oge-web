@@ -547,6 +547,16 @@
           result.className = "result incorrect";
           result.innerHTML = `❌ Неправильно. Правильный ответ: <strong>${currentTask.answer}</strong>`;
         }
+
+        // Каждая проверка — отдельная попытка в auth-web (как посылка в контесте).
+        if (typeof NayanovaAttempts !== 'undefined') {
+          NayanovaAttempts.recordAnswer(
+            'oge1',
+            userAnswer === correctAnswer,
+            userAnswer,
+            currentTask.answer,
+          );
+        }
       }
 
       function nextTask() {
@@ -637,6 +647,7 @@
     </script>
     <script src="js/progress-client.js"></script>
     <script src="js/progress-sync.js"></script>
+    <script src="js/attempts-client.js"></script>
     <script src="js/tracking-client.js"></script>
     <script>
       if ('serviceWorker' in navigator && location.protocol !== 'file:') {

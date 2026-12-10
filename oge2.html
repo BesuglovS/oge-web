@@ -762,6 +762,11 @@
 
         feedback.style.display = "block";
         updateStats();
+
+        // Каждая проверка — отдельная попытка в auth-web.
+        if (typeof NayanovaAttempts !== 'undefined') {
+          NayanovaAttempts.recordAnswer('oge2', isCorrect, userAnswer, currentTask.word);
+        }
       }
 
       // Обновление статистики
@@ -805,6 +810,7 @@
     </script>
     <script src="js/progress-client.js"></script>
     <script src="js/progress-sync.js"></script>
+    <script src="js/attempts-client.js"></script>
     <script src="js/tracking-client.js"></script>
     <script>
       if ('serviceWorker' in navigator && location.protocol !== 'file:') {

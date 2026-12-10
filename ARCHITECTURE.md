@@ -22,7 +22,8 @@ oge-web/
 ├── data/oge7.json             # Данные задания 7 (JSON)
 ├── files/                     # Задание11-12.zip, files/oge15/ (данные задания 15)
 ├── js/                        # metrika.js, actions.js, checklist.js, progress.js,
-│                              # progress-client.js, progress-sync.js, tracking-client.js
+│                              # progress-client.js, progress-sync.js, attempts-client.js,
+│                              # tracking-client.js
 ├── git/index.php              # Web-UI self-hosted git-репозиториев
 ├── manifest.json, sw.js       # PWA (манифест + service worker)
 ├── offline.html, 404.html     # Офлайн-страница и страница 404
@@ -69,6 +70,7 @@ oge.html (навигация + прогресс)
 | `oge-progress` | Пройденные задания и лучшие баллы | `js/progress.js` |
 | `nayanova-progress` | Зеркало прогресса для портала | `js/progress-client.js` |
 | `nayanova-progress:outbox` | Очередь неотправленных записей | `js/progress-client.js` |
+| `nayanova-attempts:outbox` | Очередь неотправленных попыток | `js/attempts-client.js` |
 
 `TASKS` в `js/progress.js` содержит 17 интерактивных модулей
 (`oge1`…`oge12`, `oge131`, `oge132`, `oge14`, `oge15`, `oge16`);
@@ -79,6 +81,15 @@ oge.html (навигация + прогресс)
 `oge-progress-saved`, и `progress-sync.js` сразу отправляет прогресс на портал,
 не дожидаясь возврата на лендинг.
 
+Дополнительно `attempts-client.js` отправляет **каждую** проверку ответа
+авторизованного ученика в `auth.nayanovaacademy.ru/api/attempts.php`
+(контест-подобная история: задача, статус, баллы, ответ, детали). Это не
+заменяет `progress`, а дополняет его: в `progress` остаётся последнее
+состояние модуля, в `attempts` — все попытки. Чек-листы 13.1/13.2 пишут
+попытку на каждый ответ шага, задание 14 — на каждую проверку (мини-задача
+или все поля режима ОГЭ), 15 — на каждую проверку клеток, 16 — на каждый
+запуск тестов с баллом ОГЭ 0/1/2.
+
 Сброс прогресса — на всех устройствах: `POST /api/progress.php?action=reset`
 удаляет модули курса и оставляет серверный маркер `__reset__`. Клиент удаляет
 локальные записи/зеркало/outbox старше маркера. Все `updated_at` — ISO-8601 UTC;
@@ -87,7 +98,7 @@ legacy-формат `YYYY-MM-DD HH:MM:SS` нормализуется на кли
 ## PWA
 
 - `manifest.json` подключается на всех страницах (`<link rel="manifest">`).
-- `sw.js` (`CACHE_NAME='oge-web-v39'`) кэширует статику и данные задания 15;
+- `sw.js` (`CACHE_NAME='oge-web-v40'`) кэширует статику и данные задания 15;
   HTML — network-first с фолбэком на кэш и `offline.html`; остальные ассеты —
   cache-first. Большие архивы (`files/*.zip`) не кэшируются.
 - При изменении списка ассетов поднять `CACHE_NAME`.
