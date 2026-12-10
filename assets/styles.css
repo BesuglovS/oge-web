@@ -118,6 +118,76 @@ h3 {
   outline-offset: 2px;
 }
 
+/* === Auth widget (вход через auth-web) === */
+.auth-widget {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: auto;
+  flex-wrap: wrap;
+  font-size: 0.95rem;
+}
+
+.auth-widget-block {
+  width: 100%;
+  justify-content: flex-end;
+  margin: 0 0 18px;
+}
+
+.auth-widget-login,
+.auth-widget-logout,
+.auth-widget-user {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 20px;
+  border-radius: var(--radius-pill);
+  color: white;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.auth-widget-login,
+.auth-widget-logout {
+  background: rgba(255, 255, 255, 0.2);
+  text-decoration: none;
+  transition: background 0.3s;
+}
+
+.auth-widget-logout {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.auth-widget-login:hover,
+.auth-widget-logout:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.auth-widget-login:focus-visible,
+.auth-widget-logout:focus-visible {
+  outline: 3px solid white;
+  outline-offset: 2px;
+}
+
+.auth-widget-user {
+  background: rgba(255, 255, 255, 0.18);
+  max-width: 260px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+  .auth-widget {
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .auth-widget-user {
+    max-width: 100%;
+  }
+}
+
 /* === Cards === */
 .task-card {
   background: rgba(255, 255, 255, 0.95);

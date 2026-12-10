@@ -23,7 +23,7 @@ oge-web/
 ├── files/                     # Задание11-12.zip, files/oge15/ (данные задания 15)
 ├── js/                        # metrika.js, actions.js, checklist.js, progress.js,
 │                              # progress-client.js, progress-sync.js, attempts-client.js,
-│                              # tracking-client.js
+│                              # auth-widget.js, tracking-client.js
 ├── git/index.php              # Web-UI self-hosted git-репозиториев
 ├── manifest.json, sw.js       # PWA (манифест + service worker)
 ├── offline.html, 404.html     # Офлайн-страница и страница 404
@@ -90,6 +90,17 @@ oge.html (навигация + прогресс)
 или все поля режима ОГЭ), 15 — на каждую проверку клеток, 16 — на каждый
 запуск тестов с баллом ОГЭ 0/1/2.
 
+## Вход через auth-web
+
+`js/auth-widget.js` подключён на всех содержательных страницах и проверяет
+общую куку `auth_session` через `https://auth.nayanovaacademy.ru/api/check.php`.
+Если вход выполнен, виджет показывает имя ученика и ссылку «Выйти»
+(`/api/logout.php?redirect=…`); иначе — ссылку «Войти» на страницу входа
+auth-web с `redirect` на текущую страницу. Виджет вставляется в `.nav-links`
+(на страницах без него — в начало `.container`), поэтому не требует правок
+разметки каждой страницы. CSP разрешает внешний скрипт `'self'`; inline-
+обработчиков нет.
+
 Сброс прогресса — на всех устройствах: `POST /api/progress.php?action=reset`
 удаляет модули курса и оставляет серверный маркер `__reset__`. Клиент удаляет
 локальные записи/зеркало/outbox старше маркера. Все `updated_at` — ISO-8601 UTC;
@@ -98,7 +109,7 @@ legacy-формат `YYYY-MM-DD HH:MM:SS` нормализуется на кли
 ## PWA
 
 - `manifest.json` подключается на всех страницах (`<link rel="manifest">`).
-- `sw.js` (`CACHE_NAME='oge-web-v40'`) кэширует статику и данные задания 15;
+- `sw.js` (`CACHE_NAME='oge-web-v41'`) кэширует статику и данные задания 15;
   HTML — network-first с фолбэком на кэш и `offline.html`; остальные ассеты —
   cache-first. Большие архивы (`files/*.zip`) не кэшируются.
 - При изменении списка ассетов поднять `CACHE_NAME`.

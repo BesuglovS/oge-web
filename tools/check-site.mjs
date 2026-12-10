@@ -236,7 +236,7 @@ for (const f of htmlFiles) {
 for (const f of htmlFiles) {
   if (f === '404.html' || f === 'offline.html') continue;
   const html = readFileSync(join(root, f), 'utf8');
-  for (const script of ['js/tracking-client.js', 'js/metrika.js']) {
+  for (const script of ['js/tracking-client.js', 'js/auth-widget.js', 'js/metrika.js']) {
     if (!html.includes(script)) errors.push(`${f}: не подключён ${script}`);
   }
   const markup = markupOnly(html);

@@ -46,6 +46,8 @@
   порталом Академии (`js/progress-client.js`, `js/progress-sync.js`).
 - **История попыток** — каждая проверка ответа уходит в
   `auth.nayanovaacademy.ru/api/attempts.php` (`js/attempts-client.js`).
+- **Вход через auth-web** — на всех страницах кнопка «Войти», после входа —
+  имя ученика и «Выйти» (`js/auth-widget.js`, SSO-кука `auth_session`).
 - **Yandex.Metrika** — аналитика и трекинг событий (`js/metrika.js`).
 
 ## 🚀 Запуск
@@ -113,7 +115,7 @@ oge-web/
 ├── assets/               # styles.css, favicon.svg, иконки
 ├── js/                   # metrika.js, actions.js, checklist.js, progress.js,
 │                         # progress-client.js, progress-sync.js, attempts-client.js,
-│                         # tracking-client.js
+│                         # auth-widget.js, tracking-client.js
 ├── data/oge7.json        # Данные задания 7
 ├── files/                # Задание11-12.zip, files/oge15/ (данные задания 15)
 ├── git/index.php         # Web-UI self-hosted git-репозиториев
