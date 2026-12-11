@@ -1,5 +1,5 @@
 ﻿/* Service Worker — oge-web PWA */
-var CACHE_NAME = 'oge-web-v41';
+var CACHE_NAME = 'oge-web-v42';
 var ASSETS = [
   '/',
   '/oge.html',

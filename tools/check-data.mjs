@@ -47,8 +47,45 @@ try {
   const html = fs.readFileSync(path.join(root, 'oge16.html'), 'utf8');
   const tasks = extractArray(html, 'var tasks = [');
   const ids16 = tasks.map((t) => t.id);
-  if (ids16.length !== 60) errors.push(`oge16: ожидалось 60 задач, найдено ${ids16.length}`);
+  if (ids16.length !== 80) errors.push(`oge16: ожидалось 80 задач, найдено ${ids16.length}`);
   if (new Set(ids16).size !== ids16.length) errors.push('oge16: дублирующиеся id задач');
+
+  // Самостоятельная работа: 20 вариантов × 4 задачи, все 80 задач ровно один раз.
+  try {
+    const plan = JSON.parse(fs.readFileSync(path.join(root, 'tools/oge16-sr-variants.json'), 'utf8'));
+    const rows = Array.isArray(plan.variants) ? plan.variants : [];
+    if (rows.length !== 20) errors.push(`oge16-sr: ожидалось 20 вариантов, найдено ${rows.length}`);
+    const seen = new Set();
+    const families = [
+      (t) => t.type === 'end-digit',
+      (t) => t.type === 'end-two',
+      (t) => t.type === 'penult',
+      (t) => t.type === 'count-digits' || t.type === 'sum-digits' || t.type === 'minmax',
+    ];
+    rows.forEach((row, i) => {
+      const list = Array.isArray(row.tasks) ? row.tasks : [];
+      if (row.variant !== i + 1) errors.push(`oge16-sr: вариант ${i + 1} имеет номер ${row.variant}`);
+      if (list.length !== 4) errors.push(`oge16-sr: в варианте ${i + 1} ${list.length} задач (ожидалось 4)`);
+      if (new Set(list).size !== list.length) errors.push(`oge16-sr: в варианте ${i + 1} повторяются задачи`);
+      list.forEach((id, pos) => {
+        if (seen.has(id)) errors.push(`oge16-sr: задача ${id} встречается больше одного раза`);
+        seen.add(id);
+        const task = tasks.find((t) => t.id === id);
+        if (!task) {
+          errors.push(`oge16-sr: неизвестная задача ${id}`);
+          return;
+        }
+        if (families[pos] && !families[pos](task)) {
+          errors.push(`oge16-sr: задача ${id} не подходит для позиции ${pos + 1} варианта ${i + 1}`);
+        }
+      });
+    });
+    const missing = ids16.filter((id) => !seen.has(id));
+    if (missing.length) errors.push('oge16-sr: не используются задачи ' + missing.join(', '));
+  } catch (e) {
+    errors.push('oge16-sr: ' + e.message);
+  }
+
   const cases = [];
   for (const t of tasks) {
     if (String(t.testData.input) !== t.tests[0].input ||

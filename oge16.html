@@ -34,6 +34,7 @@
       <div class="nav-links">
         <a href="oge.html" class="back-link">← Назад к списку заданий</a>
         <a href="oge16-t.html" class="back-link" target="_blank" rel="noopener noreferrer">📖 Теория</a>
+        <a href="#sr-variants" class="back-link">📄 20 вариантов (PDF)</a>
       </div>
       <div class="task-card" id="taskCard" data-main="true"></div>
       <div class="hint-box" id="hintBox">
@@ -50,6 +51,33 @@
         <a href="oge15.html" aria-label="Предыдущее задание">&larr; Назад</a>
         <span class="nav-placeholder"></span>
       </div>
+
+      <section class="sr-section" id="sr-variants" aria-labelledby="srTitle">
+        <h2 id="srTitle">📄 Самостоятельная работа: 20 вариантов</h2>
+        <p class="sr-lead">В каждом варианте 4 задания 16. PDF для печати, без ответов.</p>
+        <div class="sr-variants">
+          <a href="files/oge16-sr/variant-01.pdf" target="_blank" rel="noopener noreferrer">Вариант 1</a>
+          <a href="files/oge16-sr/variant-02.pdf" target="_blank" rel="noopener noreferrer">Вариант 2</a>
+          <a href="files/oge16-sr/variant-03.pdf" target="_blank" rel="noopener noreferrer">Вариант 3</a>
+          <a href="files/oge16-sr/variant-04.pdf" target="_blank" rel="noopener noreferrer">Вариант 4</a>
+          <a href="files/oge16-sr/variant-05.pdf" target="_blank" rel="noopener noreferrer">Вариант 5</a>
+          <a href="files/oge16-sr/variant-06.pdf" target="_blank" rel="noopener noreferrer">Вариант 6</a>
+          <a href="files/oge16-sr/variant-07.pdf" target="_blank" rel="noopener noreferrer">Вариант 7</a>
+          <a href="files/oge16-sr/variant-08.pdf" target="_blank" rel="noopener noreferrer">Вариант 8</a>
+          <a href="files/oge16-sr/variant-09.pdf" target="_blank" rel="noopener noreferrer">Вариант 9</a>
+          <a href="files/oge16-sr/variant-10.pdf" target="_blank" rel="noopener noreferrer">Вариант 10</a>
+          <a href="files/oge16-sr/variant-11.pdf" target="_blank" rel="noopener noreferrer">Вариант 11</a>
+          <a href="files/oge16-sr/variant-12.pdf" target="_blank" rel="noopener noreferrer">Вариант 12</a>
+          <a href="files/oge16-sr/variant-13.pdf" target="_blank" rel="noopener noreferrer">Вариант 13</a>
+          <a href="files/oge16-sr/variant-14.pdf" target="_blank" rel="noopener noreferrer">Вариант 14</a>
+          <a href="files/oge16-sr/variant-15.pdf" target="_blank" rel="noopener noreferrer">Вариант 15</a>
+          <a href="files/oge16-sr/variant-16.pdf" target="_blank" rel="noopener noreferrer">Вариант 16</a>
+          <a href="files/oge16-sr/variant-17.pdf" target="_blank" rel="noopener noreferrer">Вариант 17</a>
+          <a href="files/oge16-sr/variant-18.pdf" target="_blank" rel="noopener noreferrer">Вариант 18</a>
+          <a href="files/oge16-sr/variant-19.pdf" target="_blank" rel="noopener noreferrer">Вариант 19</a>
+          <a href="files/oge16-sr/variant-20.pdf" target="_blank" rel="noopener noreferrer">Вариант 20</a>
+        </div>
+      </section>
     </div>
     <div class="quick-nav">
       <button type="button"
@@ -1455,6 +1483,471 @@
             { input: '5\n37\n0', expected: '2' },
             { input: '317\n1267\n0', expected: '1' },
             { input: '88\n211\n1397\n28\n0', expected: '1' }
+          ]
+        },
+        {
+          id: '16-61',
+          type: 'end-two',
+          typeLabel: 'Сумма (конец на 15 в 6-ричной)',
+          base: 6,
+          baseText: '6-ричной',
+          conditionText: 'оканчивается на 15',
+          conditionHighlight: '15',
+          testData: { input: '5\n47\n11\n83\n20\n119', expected: '260' },
+          hint: '15 в 6-ричной = 1*6+5=11, p²=36. Условие x % 36 == 11.',
+          solutionCode: 'n = int(input())\ntotal = 0\nfor i in range(n):\n    x = int(input())\n    if x % 36 == 11:\n        total += x\nprint(total)',
+          tests: [
+            { input: '5\n47\n11\n83\n20\n119', expected: '260' },
+            { input: '1\n11', expected: '11' },
+            { input: '1\n1', expected: '0' },
+            { input: '3\n1\n2\n3', expected: '0' },
+            { input: '3\n11\n47\n83', expected: '141' },
+            { input: '2\n1000\n2000', expected: '0' },
+            { input: '2\n36\n72', expected: '0' },
+            { input: '3\n11\n36\n47', expected: '58' },
+            { input: '1\n119', expected: '119' },
+            { input: '4\n11\n47\n83\n119', expected: '260' }
+          ]
+        },
+        {
+          id: '16-62',
+          type: 'end-two',
+          typeLabel: 'Количество (конец на 26 в 7-ричной)',
+          base: 7,
+          baseText: '7-ричной',
+          conditionText: 'оканчивается на 26',
+          conditionHighlight: '26',
+          testData: { input: '5\n20\n69\n118\n30\n167', expected: '4' },
+          hint: '26 в 7-ричной = 2*7+6=20, p²=49. Условие x % 49 == 20.',
+          solutionCode: 'n = int(input())\ncount = 0\nfor i in range(n):\n    x = int(input())\n    if x % 49 == 20:\n        count += 1\nprint(count)',
+          tests: [
+            { input: '5\n20\n69\n118\n30\n167', expected: '4' },
+            { input: '1\n20', expected: '1' },
+            { input: '1\n1', expected: '0' },
+            { input: '3\n1\n2\n3', expected: '0' },
+            { input: '3\n20\n69\n118', expected: '3' },
+            { input: '2\n1003\n2003', expected: '0' },
+            { input: '2\n49\n98', expected: '0' },
+            { input: '3\n20\n118\n167', expected: '3' },
+            { input: '1\n1000', expected: '1' },
+            { input: '4\n20\n49\n69\n118', expected: '3' }
+          ]
+        },
+        {
+          id: '16-63',
+          type: 'end-two',
+          typeLabel: 'Сумма (конец на 47 в 8-ричной)',
+          base: 8,
+          baseText: '8-ричной',
+          conditionText: 'оканчивается на 47',
+          conditionHighlight: '47',
+          testData: { input: '5\n39\n103\n167\n40\n231', expected: '540' },
+          hint: '47 в 8-ричной = 4*8+7=39, p²=64. Условие x % 64 == 39.',
+          solutionCode: 'n = int(input())\ntotal = 0\nfor i in range(n):\n    x = int(input())\n    if x % 64 == 39:\n        total += x\nprint(total)',
+          tests: [
+            { input: '5\n39\n103\n167\n40\n231', expected: '540' },
+            { input: '1\n39', expected: '39' },
+            { input: '1\n1', expected: '0' },
+            { input: '3\n1\n2\n3', expected: '0' },
+            { input: '3\n39\n103\n167', expected: '309' },
+            { input: '2\n1000\n2000', expected: '0' },
+            { input: '2\n64\n128', expected: '0' },
+            { input: '3\n39\n167\n231', expected: '437' },
+            { input: '1\n1000', expected: '0' },
+            { input: '4\n39\n64\n103\n128', expected: '142' }
+          ]
+        },
+        {
+          id: '16-64',
+          type: 'end-two',
+          typeLabel: 'Среднее (конец на 18 в 9-ричной)',
+          base: 9,
+          baseText: '9-ричной',
+          conditionText: 'оканчивается на 18',
+          conditionHighlight: '18',
+          testData: { input: '3\n17\n179\n341', expected: '179.0' },
+          hint: '18 в 9-ричной = 1*9+8=17, p²=81. Среднее округляем: round(s / k, 2).',
+          solutionCode: 'n = int(input())\ns = 0\nk = 0\nfor i in range(n):\n    x = int(input())\n    if x % 81 == 17:\n        s += x\n        k += 1\nif k > 0:\n    print(round(s / k, 2))\nelse:\n    print("Нет")',
+          tests: [
+            { input: '3\n17\n179\n341', expected: '179.0' },
+            { input: '1\n17', expected: '17.0' },
+            { input: '1\n1', expected: 'Нет' },
+            { input: '3\n1\n2\n3', expected: 'Нет' },
+            { input: '2\n1000\n2000', expected: 'Нет' },
+            { input: '2\n81\n162', expected: 'Нет' },
+            { input: '3\n17\n341\n260', expected: '206.0' },
+            { input: '1\n1000', expected: 'Нет' },
+            { input: '4\n17\n98\n179\n260', expected: '138.5' },
+            { input: '2\n17\n260', expected: '138.5' }
+          ]
+        },
+        {
+          id: '16-65',
+          type: 'end-two',
+          typeLabel: 'Минимум (до 0, конец на 21 в 3-ричной)',
+          base: 3,
+          baseText: '3-ричной',
+          conditionText: 'оканчивается на 21 (ввод до 0) найти минимум',
+          conditionHighlight: '21',
+          testData: { input: '16\n25\n7\n34\n0', expected: '7' },
+          hint: '21 в 3-ричной = 2*3+1=7, p²=9. Ввод до 0, ищем минимум.',
+          solutionCode: 'x = int(input())\nbest = None\nwhile x != 0:\n    if x % 9 == 7 and (best is None or x < best):\n        best = x\n    x = int(input())\nif best is None:\n    print("Нет")\nelse:\n    print(best)',
+          tests: [
+            { input: '16\n25\n7\n34\n0', expected: '7' },
+            { input: '5\n0', expected: 'Нет' },
+            { input: '7\n0', expected: '7' },
+            { input: '1\n2\n3\n0', expected: 'Нет' },
+            { input: '16\n25\n0', expected: '16' },
+            { input: '1000\n2000\n0', expected: 'Нет' },
+            { input: '9\n18\n0', expected: 'Нет' },
+            { input: '7\n34\n0', expected: '7' },
+            { input: '25\n16\n0', expected: '16' },
+            { input: '7\n16\n25\n34\n0', expected: '7' }
+          ]
+        },
+        {
+          id: '16-66',
+          type: 'end-two',
+          typeLabel: 'Максимум (до 0, конец на 31 в 4-ричной)',
+          base: 4,
+          baseText: '4-ричной',
+          conditionText: 'оканчивается на 31 (ввод до 0) найти максимум',
+          conditionHighlight: '31',
+          testData: { input: '13\n29\n45\n61\n0', expected: '61' },
+          hint: '31 в 4-ричной = 3*4+1=13, p²=16. Ввод до 0, ищем максимум.',
+          solutionCode: 'x = int(input())\nbest = None\nwhile x != 0:\n    if x % 16 == 13 and (best is None or x > best):\n        best = x\n    x = int(input())\nif best is None:\n    print("Нет")\nelse:\n    print(best)',
+          tests: [
+            { input: '13\n29\n45\n61\n0', expected: '61' },
+            { input: '29\n0', expected: '29' },
+            { input: '0', expected: 'Нет' },
+            { input: '1\n2\n3\n0', expected: 'Нет' },
+            { input: '13\n29\n0', expected: '29' },
+            { input: '1000\n2000\n0', expected: 'Нет' },
+            { input: '16\n32\n0', expected: 'Нет' },
+            { input: '13\n61\n0', expected: '61' },
+            { input: '29\n45\n0', expected: '45' },
+            { input: '1301\n0', expected: 'Нет' }
+          ]
+        },
+        {
+          id: '16-67',
+          type: 'end-two',
+          typeLabel: 'Сумма (конец на 24 в 5-ричной)',
+          base: 5,
+          baseText: '5-ричной',
+          conditionText: 'оканчивается на 24',
+          conditionHighlight: '24',
+          testData: { input: '5\n14\n39\n64\n89\n20', expected: '206' },
+          hint: '24 в 5-ричной = 2*5+4=14, p²=25. Условие x % 25 == 14.',
+          solutionCode: 'n = int(input())\ntotal = 0\nfor i in range(n):\n    x = int(input())\n    if x % 25 == 14:\n        total += x\nprint(total)',
+          tests: [
+            { input: '5\n14\n39\n64\n89\n20', expected: '206' },
+            { input: '1\n14', expected: '14' },
+            { input: '1\n1', expected: '0' },
+            { input: '3\n1\n2\n3', expected: '0' },
+            { input: '3\n14\n39\n64', expected: '117' },
+            { input: '2\n1000\n2000', expected: '0' },
+            { input: '2\n25\n50', expected: '0' },
+            { input: '3\n14\n64\n89', expected: '167' },
+            { input: '1\n1000', expected: '0' },
+            { input: '4\n14\n25\n39\n50', expected: '53' }
+          ]
+        },
+        {
+          id: '16-68',
+          type: 'end-two',
+          typeLabel: 'Среднее (конец на 13 в 7-ричной)',
+          base: 7,
+          baseText: '7-ричной',
+          conditionText: 'оканчивается на 13',
+          conditionHighlight: '13',
+          testData: { input: '3\n10\n108\n206', expected: '108.0' },
+          hint: '13 в 7-ричной = 1*7+3=10, p²=49. Среднее округляем: round(s / k, 2).',
+          solutionCode: 'n = int(input())\ns = 0\nk = 0\nfor i in range(n):\n    x = int(input())\n    if x % 49 == 10:\n        s += x\n        k += 1\nif k > 0:\n    print(round(s / k, 2))\nelse:\n    print("Нет")',
+          tests: [
+            { input: '3\n10\n108\n206', expected: '108.0' },
+            { input: '1\n10', expected: '10.0' },
+            { input: '1\n1', expected: 'Нет' },
+            { input: '3\n1\n2\n3', expected: 'Нет' },
+            { input: '2\n1000\n2000', expected: 'Нет' },
+            { input: '2\n49\n98', expected: 'Нет' },
+            { input: '3\n10\n108\n59', expected: '59.0' },
+            { input: '1\n1000', expected: 'Нет' },
+            { input: '4\n10\n59\n108\n157', expected: '83.5' },
+            { input: '2\n10\n157', expected: '83.5' }
+          ]
+        },
+        {
+          id: '16-69',
+          type: 'penult',
+          typeLabel: 'Количество (предпосл. = 4 в 6-ричной)',
+          base: 6,
+          baseText: '6-ричной',
+          conditionText: 'предпоследняя цифра в записи которых в <span class="highlight">6-ричной</span> системе равна <span class="highlight-digit">4</span>',
+          testData: { input: '5\n24\n65\n100\n30\n132', expected: '4' },
+          hint: 'Предпоследняя цифра: (x // 6) % 6 == 4.',
+          solutionCode: 'n = int(input())\ncount = 0\nfor i in range(n):\n    x = int(input())\n    if (x // 6) % 6 == 4:\n        count += 1\nprint(count)',
+          tests: [
+            { input: '5\n24\n65\n100\n30\n132', expected: '4' },
+            { input: '1\n24', expected: '1' },
+            { input: '1\n23', expected: '0' },
+            { input: '3\n1\n2\n3', expected: '0' },
+            { input: '3\n24\n60\n96', expected: '3' },
+            { input: '2\n1000\n2000', expected: '1' },
+            { input: '2\n36\n72', expected: '0' },
+            { input: '3\n24\n65\n100', expected: '3' },
+            { input: '1\n1000', expected: '1' },
+            { input: '4\n24\n30\n60\n65', expected: '3' }
+          ]
+        },
+        {
+          id: '16-70',
+          type: 'penult',
+          typeLabel: 'Сумма (предпосл. = 6 в 8-ричной)',
+          base: 8,
+          baseText: '8-ричной',
+          conditionText: 'предпоследняя цифра в записи которых в <span class="highlight">8-ричной</span> системе равна <span class="highlight-digit">6</span>',
+          testData: { input: '5\n48\n119\n183\n56\n247', expected: '597' },
+          hint: 'Предпоследняя цифра: (x // 8) % 8 == 6.',
+          solutionCode: 'n = int(input())\ntotal = 0\nfor i in range(n):\n    x = int(input())\n    if (x // 8) % 8 == 6:\n        total += x\nprint(total)',
+          tests: [
+            { input: '5\n48\n119\n183\n56\n247', expected: '597' },
+            { input: '1\n48', expected: '48' },
+            { input: '1\n47', expected: '0' },
+            { input: '3\n1\n2\n3', expected: '0' },
+            { input: '3\n48\n112\n176', expected: '336' },
+            { input: '2\n1000\n2000', expected: '0' },
+            { input: '2\n64\n128', expected: '0' },
+            { input: '3\n48\n119\n183', expected: '350' },
+            { input: '1\n1000', expected: '0' },
+            { input: '4\n48\n56\n112\n119', expected: '279' }
+          ]
+        },
+        {
+          id: '16-71',
+          type: 'penult',
+          typeLabel: 'Среднее (предпосл. = 7 в 9-ричной)',
+          base: 9,
+          baseText: '9-ричной',
+          conditionText: 'предпоследняя цифра в записи которых в <span class="highlight">9-ричной</span> системе равна <span class="highlight-digit">7</span>',
+          testData: { input: '3\n63\n152\n233', expected: '149.33' },
+          hint: 'Предпоследняя цифра: (x // 9) % 9 == 7. Среднее округляем: round(s / k, 2).',
+          solutionCode: 'n = int(input())\ns = 0\nk = 0\nfor i in range(n):\n    x = int(input())\n    if (x // 9) % 9 == 7:\n        s += x\n        k += 1\nif k > 0:\n    print(round(s / k, 2))\nelse:\n    print("Нет")',
+          tests: [
+            { input: '3\n63\n152\n233', expected: '149.33' },
+            { input: '1\n63', expected: '63.0' },
+            { input: '1\n62', expected: 'Нет' },
+            { input: '3\n1\n2\n3', expected: 'Нет' },
+            { input: '2\n1000\n2000', expected: 'Нет' },
+            { input: '2\n81\n162', expected: 'Нет' },
+            { input: '3\n63\n144\n225', expected: '144.0' },
+            { input: '1\n1000', expected: 'Нет' },
+            { input: '2\n63\n152', expected: '107.5' },
+            { input: '4\n63\n64\n144\n152', expected: '105.75' }
+          ]
+        },
+        {
+          id: '16-72',
+          type: 'penult',
+          typeLabel: 'Минимум (предпосл. = 1 в 4-ричной)',
+          base: 4,
+          baseText: '4-ричной',
+          conditionText: 'предпоследняя цифра в записи которых в <span class="highlight">4-ричной</span> системе равна <span class="highlight-digit">1</span>',
+          testData: { input: '5\n4\n23\n39\n15\n55', expected: '4' },
+          hint: 'Предпоследняя цифра: (x // 4) % 4 == 1. Ищем минимум; если подходящих нет — «Нет».',
+          solutionCode: 'n = int(input())\nbest = None\nfor i in range(n):\n    x = int(input())\n    if (x // 4) % 4 == 1 and (best is None or x < best):\n        best = x\nif best is None:\n    print("Нет")\nelse:\n    print(best)',
+          tests: [
+            { input: '5\n4\n23\n39\n15\n55', expected: '4' },
+            { input: '1\n5', expected: '5' },
+            { input: '1\n3', expected: 'Нет' },
+            { input: '3\n1\n2\n3', expected: 'Нет' },
+            { input: '3\n20\n23\n36', expected: '20' },
+            { input: '2\n1000\n2000', expected: 'Нет' },
+            { input: '2\n16\n32', expected: 'Нет' },
+            { input: '3\n7\n20\n39', expected: '7' },
+            { input: '1\n1000', expected: 'Нет' },
+            { input: '4\n4\n20\n36\n52', expected: '4' }
+          ]
+        },
+        {
+          id: '16-73',
+          type: 'penult',
+          typeLabel: 'Максимум (предпосл. = 4 в 5-ричной)',
+          base: 5,
+          baseText: '5-ричной',
+          conditionText: 'предпоследняя цифра в записи которых в <span class="highlight">5-ричной</span> системе равна <span class="highlight-digit">4</span>',
+          testData: { input: '5\n20\n49\n74\n30\n99', expected: '99' },
+          hint: 'Предпоследняя цифра: (x // 5) % 5 == 4. Ищем максимум; если подходящих нет — «Нет».',
+          solutionCode: 'n = int(input())\nbest = None\nfor i in range(n):\n    x = int(input())\n    if (x // 5) % 5 == 4 and (best is None or x > best):\n        best = x\nif best is None:\n    print("Нет")\nelse:\n    print(best)',
+          tests: [
+            { input: '5\n20\n49\n74\n30\n99', expected: '99' },
+            { input: '1\n24', expected: '24' },
+            { input: '1\n19', expected: 'Нет' },
+            { input: '3\n1\n2\n3', expected: 'Нет' },
+            { input: '3\n20\n45\n70', expected: '70' },
+            { input: '2\n1000\n2000', expected: 'Нет' },
+            { input: '2\n25\n50', expected: 'Нет' },
+            { input: '3\n24\n49\n74', expected: '74' },
+            { input: '1\n1000', expected: 'Нет' },
+            { input: '4\n20\n45\n70\n95', expected: '95' }
+          ]
+        },
+        {
+          id: '16-74',
+          type: 'penult',
+          typeLabel: 'Количество (предпосл. = 6 в 7-ричной)',
+          base: 7,
+          baseText: '7-ричной',
+          conditionText: 'предпоследняя цифра в записи которых в <span class="highlight">7-ричной</span> системе равна <span class="highlight-digit">6</span>',
+          testData: { input: '5\n42\n97\n146\n50\n195', expected: '4' },
+          hint: 'Предпоследняя цифра: (x // 7) % 7 == 6.',
+          solutionCode: 'n = int(input())\ncount = 0\nfor i in range(n):\n    x = int(input())\n    if (x // 7) % 7 == 6:\n        count += 1\nprint(count)',
+          tests: [
+            { input: '5\n42\n97\n146\n50\n195', expected: '4' },
+            { input: '1\n42', expected: '1' },
+            { input: '1\n41', expected: '0' },
+            { input: '3\n1\n2\n3', expected: '0' },
+            { input: '3\n42\n91\n140', expected: '3' },
+            { input: '2\n1000\n2000', expected: '0' },
+            { input: '2\n49\n98', expected: '0' },
+            { input: '3\n42\n97\n146', expected: '3' },
+            { input: '1\n1000', expected: '0' },
+            { input: '4\n42\n50\n91\n97', expected: '3' }
+          ]
+        },
+        {
+          id: '16-75',
+          type: 'penult',
+          typeLabel: 'Сумма (предпосл. = 2 в 3-ричной)',
+          base: 3,
+          baseText: '3-ричной',
+          conditionText: 'предпоследняя цифра в записи которых в <span class="highlight">3-ричной</span> системе равна <span class="highlight-digit">2</span>',
+          testData: { input: '5\n6\n17\n26\n9\n35', expected: '84' },
+          hint: 'Предпоследняя цифра: (x // 3) % 3 == 2.',
+          solutionCode: 'n = int(input())\ntotal = 0\nfor i in range(n):\n    x = int(input())\n    if (x // 3) % 3 == 2:\n        total += x\nprint(total)',
+          tests: [
+            { input: '5\n6\n17\n26\n9\n35', expected: '84' },
+            { input: '1\n6', expected: '6' },
+            { input: '1\n5', expected: '0' },
+            { input: '3\n1\n2\n3', expected: '0' },
+            { input: '3\n6\n15\n24', expected: '45' },
+            { input: '2\n1000\n2000', expected: '0' },
+            { input: '2\n9\n18', expected: '0' },
+            { input: '3\n6\n17\n26', expected: '49' },
+            { input: '1\n1000', expected: '0' },
+            { input: '4\n6\n9\n15\n17', expected: '38' }
+          ]
+        },
+        {
+          id: '16-76',
+          type: 'penult',
+          typeLabel: 'Среднее (предпосл. = 1 в 6-ричной)',
+          base: 6,
+          baseText: '6-ричной',
+          conditionText: 'предпоследняя цифра в записи которых в <span class="highlight">6-ричной</span> системе равна <span class="highlight-digit">1</span>',
+          testData: { input: '5\n6\n47\n83\n12\n119', expected: '63.75' },
+          hint: 'Предпоследняя цифра: (x // 6) % 6 == 1. Среднее округляем: round(s / k, 2).',
+          solutionCode: 'n = int(input())\ns = 0\nk = 0\nfor i in range(n):\n    x = int(input())\n    if (x // 6) % 6 == 1:\n        s += x\n        k += 1\nif k > 0:\n    print(round(s / k, 2))\nelse:\n    print("Нет")',
+          tests: [
+            { input: '5\n6\n47\n83\n12\n119', expected: '63.75' },
+            { input: '1\n6', expected: '6.0' },
+            { input: '1\n5', expected: 'Нет' },
+            { input: '3\n1\n2\n3', expected: 'Нет' },
+            { input: '2\n1000\n2000', expected: 'Нет' },
+            { input: '2\n36\n72', expected: 'Нет' },
+            { input: '3\n6\n42\n78', expected: '42.0' },
+            { input: '1\n1000', expected: 'Нет' },
+            { input: '2\n6\n47', expected: '26.5' },
+            { input: '4\n6\n7\n42\n47', expected: '25.5' }
+          ]
+        },
+        {
+          id: '16-77',
+          type: 'penult',
+          typeLabel: 'Количество (предпосл. = 9 в 11-ричной)',
+          base: 11,
+          baseText: '11-ричной',
+          conditionText: 'предпоследняя цифра в записи которых в <span class="highlight">11-ричной</span> системе равна <span class="highlight-digit">9</span>',
+          testData: { input: '5\n99\n109\n230\n110\n341', expected: '4' },
+          hint: 'Предпоследняя цифра: (x // 11) % 11 == 9.',
+          solutionCode: 'n = int(input())\ncount = 0\nfor i in range(n):\n    x = int(input())\n    if (x // 11) % 11 == 9:\n        count += 1\nprint(count)',
+          tests: [
+            { input: '5\n99\n109\n230\n110\n341', expected: '4' },
+            { input: '1\n99', expected: '1' },
+            { input: '1\n98', expected: '0' },
+            { input: '3\n1\n2\n3', expected: '0' },
+            { input: '3\n99\n220\n341', expected: '3' },
+            { input: '2\n1000\n2000', expected: '0' },
+            { input: '2\n121\n242', expected: '0' },
+            { input: '3\n99\n230\n341', expected: '3' },
+            { input: '1\n1000', expected: '0' },
+            { input: '4\n99\n110\n220\n230', expected: '3' }
+          ]
+        },
+        {
+          id: '16-78',
+          type: 'count-digits',
+          typeLabel: 'Подсчёт цифр, равных 3',
+          number: 135236,
+          conditionText: 'количества цифр, <span class="highlight-digit">равных 3</span>, в записи натурального числа',
+          testData: { input: '135236', expected: '2' },
+          hint: 'Разберите число на цифры и считайте те, для которых <span class="code">digit == 3</span>.',
+          solutionCode: 'x = int(input())\ncount = 0\ntemp = x\nwhile temp > 0:\n    digit = temp % 10\n    if digit == 3:\n        count += 1\n    temp //= 10\nprint(count)',
+          tests: [
+            { input: '135236', expected: '2' },
+            { input: '3', expected: '1' },
+            { input: '1', expected: '0' },
+            { input: '333', expected: '3' },
+            { input: '123456789', expected: '1' },
+            { input: '999', expected: '0' },
+            { input: '30303', expected: '3' },
+            { input: '1000000', expected: '0' },
+            { input: '3333333333', expected: '10' },
+            { input: '1230321', expected: '2' }
+          ]
+        },
+        {
+          id: '16-79',
+          type: 'sum-digits',
+          typeLabel: 'Сумма цифр > 5',
+          number: 85059,
+          conditionText: 'суммы цифр, <span class="highlight-digit">больших 5</span>, в записи натурального числа',
+          testData: { input: '85059', expected: '17' },
+          hint: 'Суммируйте цифры, для которых <span class="code">digit &gt; 5</span>.',
+          solutionCode: 'x = int(input())\ntotal = 0\ntemp = x\nwhile temp > 0:\n    digit = temp % 10\n    if digit > 5:\n        total += digit\n    temp //= 10\nprint(total)',
+          tests: [
+            { input: '85059', expected: '17' },
+            { input: '5', expected: '0' },
+            { input: '1', expected: '0' },
+            { input: '666', expected: '18' },
+            { input: '9876543210', expected: '30' },
+            { input: '123456', expected: '6' },
+            { input: '100', expected: '0' },
+            { input: '5555', expected: '0' },
+            { input: '909090', expected: '27' },
+            { input: '987', expected: '24' }
+          ]
+        },
+        {
+          id: '16-80',
+          type: 'minmax',
+          typeLabel: 'Минимальная нечётная цифра',
+          number: 84951,
+          conditionText: '<span class="highlight-digit">минимальную нечётную</span> цифру в записи натурального числа',
+          testData: { input: '84951', expected: '1' },
+          hint: 'Ищите минимальную нечётную цифру; если её нет — выведите «Нет».',
+          solutionCode: 'x = int(input())\nbest = None\ntemp = x\nwhile temp > 0:\n    digit = temp % 10\n    if digit % 2 == 1 and (best is None or digit < best):\n        best = digit\n    temp //= 10\nif best is None:\n    print("Нет")\nelse:\n    print(best)',
+          tests: [
+            { input: '84951', expected: '1' },
+            { input: '5', expected: '5' },
+            { input: '2468', expected: 'Нет' },
+            { input: '13579', expected: '1' },
+            { input: '2222', expected: 'Нет' },
+            { input: '9876543210', expected: '1' },
+            { input: '111', expected: '1' },
+            { input: '100', expected: '1' },
+            { input: '333', expected: '3' },
+            { input: '908070', expected: '7' }
           ]
         }
       ];

@@ -1719,6 +1719,20 @@ textarea:focus-visible {
 
 .input-table td { background: #f9f7f3;}
 
+.sr-section { margin: 30px 0 10px; padding: 24px; background: #fff; border-radius: 16px; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);}
+
+.sr-section h2 { margin: 0 0 8px; color: #333; font-size: 1.35rem;}
+
+.sr-lead { margin: 0 0 16px; color: #666;}
+
+.sr-variants { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 10px;}
+
+.sr-variants a { display: block; padding: 10px 12px; text-align: center; text-decoration: none; color: #7f5468; background: #f8f5f0; border: 1px solid #e2d9d0; border-radius: 10px; font-weight: 600;}
+
+.sr-variants a:hover { background: #f1ece5; border-color: #c9a9a0;}
+
+.sr-variants a:focus-visible { outline: 3px solid #7f5468; outline-offset: 2px;}
+
 .code-section { margin-top: 25px; padding-top: 20px; border-top: 2px dashed #ddd;}
 
 .code-label { font-weight: bold; color: #333; margin-bottom: 10px; display: block; font-size: 1.05rem;}

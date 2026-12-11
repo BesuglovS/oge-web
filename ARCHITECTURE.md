@@ -20,7 +20,8 @@ oge-web/
 ├── run_python.php             # Серверная песочница (Python, задание 16)
 ├── assets/                    # styles.css, favicon.svg, иконки
 ├── data/oge7.json             # Данные задания 7 (JSON)
-├── files/                     # Задание11-12.zip, files/oge15/ (данные задания 15)
+├── files/                     # Задание11-12.zip, files/oge15/ (данные задания 15),
+│                              # files/oge16-sr/ (20 PDF самостоятельной работы)
 ├── js/                        # metrika.js, actions.js, checklist.js, progress.js,
 │                              # progress-client.js, progress-sync.js, attempts-client.js,
 │                              # auth-widget.js, tracking-client.js
@@ -109,7 +110,7 @@ legacy-формат `YYYY-MM-DD HH:MM:SS` нормализуется на кли
 ## PWA
 
 - `manifest.json` подключается на всех страницах (`<link rel="manifest">`).
-- `sw.js` (`CACHE_NAME='oge-web-v41'`) кэширует статику и данные задания 15;
+- `sw.js` (`CACHE_NAME='oge-web-v42'`) кэширует статику и данные задания 15;
   HTML — network-first с фолбэком на кэш и `offline.html`; остальные ассеты —
   cache-first. Большие архивы (`files/*.zip`) не кэшируются.
 - При изменении списка ассетов поднять `CACHE_NAME`.
@@ -124,6 +125,15 @@ legacy-формат `YYYY-MM-DD HH:MM:SS` нормализуется на кли
 строку, Ctrl+Enter — запустить проверку, Esc — выйти из редактора.
 Правки идут через `execCommand`, поэтому Ctrl+Z их отменяет.
 Черновик кода хранится в `localStorage` (`oge16-draft-<id>`).
+
+### Самостоятельная работа (20 вариантов)
+
+В тренажёре 80 задач (`16-01`…`16-80`): 60 исходных и 20 аналогичных.
+`tools/oge16-sr-variants.json` распределяет их по 20 вариантам (по 4 задачи:
+окончание на цифру, окончание на две цифры, предпоследняя цифра, цифры числа).
+`tools/gen-oge16-sr-pdf.mjs` открывает `oge16.html` в headless Chrome, берёт
+готовые блоки условий и печатает `files/oge16-sr/variant-NN.pdf` без ответов.
+После правок условий задания 16 PDF нужно пересобрать.
 
 
 ## Серверная песочница (run_python.php)
