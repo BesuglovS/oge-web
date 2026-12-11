@@ -229,9 +229,7 @@ try {
     .sr-kicker { font-size: 8.5pt; letter-spacing: 0.08em; text-transform: uppercase; }
     .sr-title { font-size: 19pt; font-weight: 700; margin: 1.5mm 0 0.5mm; line-height: 1.1; }
     .sr-variant { font-size: 13.5pt; font-weight: 700; }
-    .sr-fields { display: flex; gap: 7mm; margin-top: 3.5mm; font-size: 9.5pt; }
-    .sr-fields span { flex: 1; border-bottom: 0.8pt solid #000; padding-bottom: 1mm; }
-    .sr-note { margin: 2.5mm 0 0; font-size: 9.5pt; }
+    .sr-note { margin: 3mm 0 0; font-size: 9.5pt; }
     .task { break-inside: avoid; page-break-inside: avoid; margin: 0 0 5mm; }
     .task h2 { font-size: 12pt; margin: 0 0 1.8mm; }
     .task-text p { margin: 0 0 1.8mm; text-align: justify; }
@@ -267,7 +265,6 @@ try {
   <div class="sr-kicker">ОГЭ по информатике · Задание 16 · Программирование</div>
   <div class="sr-title">Самостоятельная работа</div>
   <div class="sr-variant">Вариант ${n}</div>
-  <div class="sr-fields"><span>Фамилия, имя</span><span>Класс</span><span>Дата</span></div>
   <p class="sr-note">Напишите программу на Python для каждой из четырёх задач. Для каждой задачи сохраните отдельный файл.</p>
 </header>
 ${blocks}
