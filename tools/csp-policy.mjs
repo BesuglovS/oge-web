@@ -154,7 +154,9 @@ export function buildPolicy(rootDir) {
   return { policy, hashes: scriptHashes, scriptHashes, styleHashes };
 }
 
-const isMain = process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.argv[1]);
+const isMain = process.argv[1] &&
+  path.resolve(fileURLToPath(import.meta.url)).toLowerCase() ===
+    path.resolve(fs.realpathSync(process.argv[1])).toLowerCase();
 if (isMain) {
   const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
   const { policy, scriptHashes, styleHashes } = buildPolicy(rootDir);
